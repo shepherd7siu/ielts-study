@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d1425">
+<title>IELTS Study</title>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d1425;color:#f4f7fc;font-family:Arial,sans-serif;min-height:100vh}
+header{padding:24px 20px;background:#151f35;border-bottom:1px solid #26344f}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px;color:#65d6b5}
+header p{color:#9eabc1;font-size:12px;margin-top:7px}
+.container{max-width:650px;margin:auto;padding:22px 18px}
+.welcome{padding:12px 0 26px}
+.welcome h1{font-size:25px;margin-bottom:10px}
+.welcome p,.sub{color:#9eabc1;font-size:14px;line-height:1.6}
+.section-title{font-size:17px;margin-bottom:15px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.menu-card{background:#192640;border:1px solid #293a58;border-radius:16px;padding:20px 15px;cursor:pointer;transition:.2s}
+.menu-card:active{transform:scale(.97)}
+.icon-box{width:45px;height:45px;border-radius:12px;background:#203b42;display:flex;align-items:center;justify-content:center;color:#65d6b5;margin-bottom:17px}
+.icon-box svg{width:23px;height:23px;stroke-width:1.8}
+.menu-card h3{font-size:15px;margin-bottom:7px}
+.menu-card p{font-size:12px;color:#9eabc1;line-height:1.5}
+.content{display:none}
+.content.active{display:block}
+.back{background:#243451;border:1px solid #344766;color:white;padding:11px 15px;border-radius:9px;margin-bottom:22px;cursor:pointer}
+.item{background:#192640;border:1px solid #293a58;border-radius:13px;padding:17px;margin-bottom:12px}
+.item h3{color:#65d6b5;font-size:16px;margin-bottom:9px}
+.item p{font-size:14px;color:#c1ccdc;line-height:1.6;margin-bottom:5px}
+.item small{color:#9eabc1;line-height:1.5}
+.action{background:#65d6b5;color:#102033;border:0;border-radius:9px;padding:12px 18px;font-weight:bold;margin-top:13px;cursor:pointer}
+.option{display:block;width:100%;text-align:left;background:#243451;color:white;border:1px solid #344766;padding:13px;border-radius:9px;margin-top:10px;cursor:pointer}
+.option:disabled{opacity:.8}
+.result{margin-top:15px;color:#65d6b5;font-size:14px}
+.progress-bar{height:10px;background:#293a58;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress-fill{height:100%;width:0;background:#65d6b5;transition:.3s}
+footer{text-align:center;color:#73839e;padding:30px 10px;font-size:12px}
+</style>
+</head>
+
+<body>
+<header>
+<div class="logo">IELTS STUDY.</div>
+<p>YOUR PERSONAL LEARNING PLATFORM</p>
+</header>
+
+<div class="container">
+
+<div id="home" class="content active">
+<div class="welcome">
+<h1>Welcome, Learner.</h1>
+<p>Improve your English. Prepare smarter. Achieve your IELTS goals.</p>
+</div>
+
+<h2 class="section-title">Explore your learning</h2>
+
+<div class="menu">
+
+<div class="menu-card" onclick="openSection('vocabulary')">
+<div class="icon-box"><i data-lucide="book-open"></i></div>
+<h3>Vocabulary</h3>
+<p>Build your academic vocabulary</p>
+</div>
+
+<div class="menu-card" onclick="openSection('collocations')">
+<div class="icon-box"><i data-lucide="layers"></i></div>
+<h3>Collocations</h3>
+<p>Learn natural word combinations</p>
+</div>
+
+<div class="menu-card" onclick="openSection('writing')">
+<div class="icon-box"><i data-lucide="file-pen-line"></i></div>
+<h3>Writing</h3>
+<p>Practice IELTS Writing tasks</p>
+</div>
+
+<div class="menu-card" onclick="openSection('speaking')">
+<div class="icon-box"><i data-lucide="messages-square"></i></div>
+<h3>Speaking</h3>
+<p>Improve speaking skills</p>
+</div>
+
+<div class="menu-card" onclick="openSection('quiz')">
+<div class="icon-box"><i data-lucide="clipboard-check"></i></div>
+<h3>Quiz</h3>
+<p>Test your knowledge</p>
+</div>
+
+<div class="menu-card" onclick="openSection('progress')">
+<div class="icon-box"><i data-lucide="chart-no-axes-combined"></i></div>
+<h3>My Progress</h3>
+<p>Track your learning growth</p>
+</div>
+
+</div>
+</div>
+
+<div id="vocabulary" class="content">
+<button class="back" onclick="goHome()">← Back</button>
+<h2 class="section-title">Academic Vocabulary</h2>
+<div id="vocabList"></div>
+</div>
+
+<div id="collocations" class="content">
+<button class="back" onclick="goHome()">← Back</button>
+<h2 class="section-title">Collocations</h2>
+<div id="collocationList"></div>
+</div>
+
+<div id="writing" class="content">
+<button class="back" onclick="goHome()">← Back</button>
+<h2 class="section-title">IELTS Writing</h2>
+<div id="writingList"></div>
+</div>
+
+<div id="speaking" class="content">
+<button class="back" onclick="goHome()">← Back</button>
+<h2 class="section-title">IELTS Speaking</h2>
+<div id="speakingList"></div>
+</div>
+
+<div id="quiz" class="content">
+<button class="back" onclick="goHome()">← Back</button>
+<h2 class="section-title">Vocabulary Quiz</h2>
+<div class="item">
+<h3 id="question"></h3>
+<div id="options"></div>
+<div id="result" class="result"></div>
+<button class="action" onclick="nextQuestion()">Next question →</button>
+</div>
+</div>
+
+<div id="progress" class="content">
+<button class="back" onclick="goHome()">← Back</button>
+<h2 class="section-title">My Progress</h2>
+<div class="item">
+<h3>Learning statistics</h3>
+<p>Questions answered</p>
+<h2 id="answered">0</h2>
+<p>Correct answers</p>
+<h2 id="correct">0</h2>
+<p>Accuracy</p>
+<h2 id="accuracy">0%</h2>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+</div>
+
+<footer>IELTS STUDY © 2026<br>Learn. Practice. Improve.</footer>
+</div>
+
+<script>
+const vocabulary=[
+["Significant","Important or large enough to have an effect.","Education plays a significant role in society."],
+["Consequently","As a result of something.","Consequently, unemployment rates increased."],
+["Furthermore","In addition to what has already been mentioned.","Furthermore, public transport reduces pollution."],
+["Substantial","Large in amount, value or importance.","The project requires substantial investment."],
+["Mitigate","To make something less harmful or serious.","Governments should mitigate environmental problems."]
+];
+
+const collocations=[
+["Make a significant contribution","To help achieve something in an important way."],
+["Pose a serious threat","To create a major danger."],
+["Raise public awareness","To make people more informed about an issue."],
+["Play a crucial role","To have an extremely important function."],
+["Address an issue","To deal with a problem."]
+];
+
+const writing=[
+["Opinion Essay","Some people believe governments should invest more in public transport than roads. To what extent do you agree or disagree?"],
+["Discussion Essay","Some people think schools should focus on academic subjects, while others believe practical skills are more important. Discuss both views and give your opinion."],
+["Advantages and Disadvantages","More people are working from home nowadays. Do the advantages outweigh the disadvantages?"],
+["Causes and Solutions","Traffic congestion is becoming a serious problem in many cities. What are the causes and possible solutions?"]
+];
+
+const speaking=[
+["Part 1 - Education","Do you enjoy learning new things?","What subject did you enjoy at school?","Do you prefer studying alone or with others?"],
+["Part 2 - Describe a person","Describe a person who has inspired you. Include who they are, how you know them and why they inspire you."],
+["Part 3 - Technology","How has technology changed education?","Should children learn to use technology at an early age?"]
+];
+
+function renderItems(id,data){
+document.getElementById(id).innerHTML=data.map(item=>
+`<div class="item"><h3>${item[0]}</h3>${item.slice(1).map(x=>`<p>${x}</p>`).join("")}</div>`
+).join("");
+}
+
+renderItems("vocabList",vocabulary);
+renderItems("collocationList",collocations);
+renderItems("writingList",writing);
+renderItems("speakingList",speaking);
+
+function openSection(id){
+document.querySelectorAll(".content").forEach(x=>x.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+if(id==="progress")updateProgress();
+if(id==="quiz")showQuestion();
+}
+
+function goHome(){
+document.querySelectorAll(".content").forEach(x=>x.classList.remove("active"));
+document.getElementById("home").classList.add("active");
+}
+
+const questions=[
+{q:"What does 'significant' mean?",o:["Unimportant","Important","Temporary","Unusual"],a:1},
+{q:"What does 'mitigate' mean?",o:["Increase","Ignore","Reduce the seriousness","Create"],a:2},
+{q:"What does 'consequently' mean?",o:["However","As a result","For example","Although"],a:1},
+{q:"What does 'substantial' mean?",o:["Very small","Unclear","Large or considerable","Unnecessary"],a:2},
+{q:"What does 'furthermore' mean?",o:["In addition","Nevertheless","Instead","Previously"],a:0}
+];
+
+let current=0,answered=0,correct=0,completed=false;
+
+function showQuestion(){
+completed=false;
+document.getElementById("question").textContent=questions[current].q;
+document.getElementById("result").textContent="";
+document.getElementById("options").innerHTML="";
+questions[current].o.forEach((option,index)=>{
+let btn=document.createElement("button");
+btn.className="option";
+btn.textContent=option;
+btn.onclick=()=>checkAnswer(index);
+document.getElementById("options").appendChild(btn);
+});
+}
+
+function checkAnswer(index){
+if(completed)return;
+completed=true;
+answered++;
+let right=questions[current].a;
+if(index===right){
+correct++;
+document.getElementById("result").textContent="Correct! Well done.";
+}else{
+document.getElementById("result").textContent="Incorrect. Correct answer: "+questions[current].o[right];
+}
+document.querySelectorAll(".option").forEach((btn,i)=>{
+btn.disabled=true;
+if(i===right)btn.style.borderColor="#65d6b5";
+});
+}
+
+function nextQuestion(){
+if(!completed){
+document.getElementById("result").textContent="Please select an answer first.";
+return;
+}
+current=(current+1)%questions.length;
+showQuestion();
+}
+
+function updateProgress(){
+document.getElementById("answered").textContent=answered;
+document.getElementById("correct").textContent=correct;
+let percent=answered?Math.round(correct/answered*100):0;
+document.getElementById("accuracy").textContent=percent+"%";
+document.getElementById("progressFill").style.width=percent+"%";
+}
+
+if(window.lucide)lucide.createIcons();
+</script>
+</body>
+</html>
+
